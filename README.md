@@ -1,16 +1,66 @@
-## Hi there 👋
+# 성효진 | IoT·엣지 AI 시스템 개발
 
-<!--
-**dani219-219/dani219-219** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+센서, 통신, AI 판단을 하나로 묶어 **현장에서 끊기지 않고 동작하는 시스템**을 만드는 일을 하고 싶습니다.
+배재대학교 소프트웨어학과 졸업 예정 · Intel AI for X 실무 프로젝트 (대전 2기, 2026.12.18 수료 예정)
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 기술
+
+| 분야 | 기술 |
+|---|---|
+| Language | Python, JavaScript, HTML·CSS, Java, Kotlin, C |
+| IoT·통신 | MQTT(Mosquitto, paho-mqtt), Raspberry Pi, ESP32, ROS2, Docker |
+| AI | YOLO, OpenVINO (팀 파이프라인 연동, 학습 이미지 수집·라벨링) |
+| 테스트·협업 | pytest, ruff, GitHub Actions, GitHub PR·Milestone, Figma, Notion |
+
+---
+
+## 프로젝트
+
+### SafeStep: AI 기반 시내버스 하차 안전 모듈
+`2026.11 ~ 2026.12` · Intel AI for X 캡스톤 · 4인 팀, **통신·통합 담당** · 팀 저장소 비공개
+
+버스와 인도 사이로 빠져나가는 오토바이·자전거를 AI 카메라와 거리 센서(ToF)로 감지해, 하차 승객과 뒤차에 바닥 빨간 선과 경고음으로 알리는 애드온 모듈입니다.
+
+내가 맡은 일
+- AI 노트북·라즈베리파이 모듈·관제 서버 사이의 MQTT 메시지 규격 설계 (위험도는 QoS 0, 사건 기록은 QoS 1)
+- 위험 판단(카메라 OR ToF), 하차 상태 머신, 0.5초 Watchdog 구현 (응답이 끊기면 '안전'을 표시하지 않음)
+- 부품이 오기 전 가짜(Fake) 센서로 판단 로직 개발, GitHub Actions에 pytest·ruff 자동 검사 구축
+- 본인 PR 45건 작성·병합
+
+결과
+- MQTT 왕복 지연 중앙값 34ms → 약 9ms (원인: 브로커의 Nagle 동작 → TCP_NODELAY 적용)
+- 실제 Wi-Fi 환경 메시지 3,600건 전송, 손실 0건
+- Wi-Fi 단절 시험: 0.49~0.52초 안에 고장 상태로 전환, 단절 중 '안전' 오표시 0건
+
+### 자율주행 자동차·로봇팔 배송 미션
+`2026.11.09 ~ 11.16` · Intel AI for X 과정 · 4인 팀, **통합 담당** · 팀 저장소 비공개
+
+자율주행 자동차가 신호와 표지판을 지키며 달리다 SO-ARM101 로봇팔에게서 주문한 색의 공을 받아 싣고 주차하는 미션입니다.
+- ROS2로 자동차와 로봇팔의 상차 신호 연동
+- 로봇팔의 집기·넣기 자세 저장과 적재 시험 (팀원과 함께), 그리퍼가 공을 놓치는 문제를 시험을 반복하며 자세를 다시 맞춰 해결
+- 경연에서 공 적재 성공
+
+### SUUM(숨): 온열질환 예방 IoT 스마트 안전모
+`2026.03 ~ 2026.06` · 캡스톤디자인 · 5인 팀, **관리자 웹 화면 담당** · 팀 저장소 비공개
+
+안전모의 센서와 ESP32로 작업자의 체온·심박을 재고, 기준을 넘으면 관리자 웹에 바로 경고하는 시스템입니다.
+- 관리자 대시보드 UI/UX 설계와 화면 개발 (HTML, CSS, JavaScript)
+- 서버 API로 받은 체온 데이터를 차트로 실시간 갱신, 기준 초과 시 경고 표시
+
+### TFTP 클라이언트 (개인, 공개)
+[TFTP- 저장소](https://github.com/dani219-219/TFTP-) · 전공 수업 과제
+
+Python UDP 소켓으로 TFTP 클라이언트를 구현했습니다 (RFC 1350, GET/PUT, 타임아웃 재전송, 에러 처리).
+
+---
+
+## 수상
+
+- 2026.11 청년고용정책 Re(利):View 경진대회 우수상 (한남대학교)
+- 2026.07 AI 활용 대전 중구 경제 활성화 거버넌스 스프린트 대전 중구청장상
+- 2026.06 배재대학교 RISE사업단 모니터링단 결과발표회 준우수상
+- 2026.05 지능화혁신 아이디어 경진대회 장려상 (배재대 스마트ICT융합인재양성센터)
+- 2025.11 한국디지털콘텐츠학회 추계학술대회 대학생 논문경진대회 동상
+- 2025.11 대전을 혁신하는 청년들의 소셜벤처 해커톤 대전권대학 산학협의체 회장상
